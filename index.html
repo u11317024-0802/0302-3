@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>Pro Weather Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .weather-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 30px;
+            width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .location {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 25px;
+        }
+
+        .weather-icon {
+            font-size: 70px;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 10px var(--accent));
+        }
+
+        .temp-container {
+            margin-bottom: 20px;
+        }
+
+        .current-temp {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .unit {
+            font-size: 1.5rem;
+            vertical-align: top;
+            color: var(--accent);
+        }
+
+        .description {
+            font-size: 1.1rem;
+            text-transform: capitalize;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+        }
+
+        .detail-item {
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            display: block;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* 旋轉動畫 */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .sun { display: inline-block; animation: rotate 10s linear infinite; color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+<div class="weather-card">
+    <div class="location">
+        📍 <span id="city">台北市</span>
+    </div>
+    <div class="date" id="dateDisplay">2026年3月2日 星期一</div>
+
+    <div class="weather-icon" id="icon">
+        <span class="sun">☀️</span>
+    </div>
+
+    <div class="temp-container">
+        <span class="current-temp" id="temp">24</span><span class="unit">°C</span>
+    </div>
+
+    <div class="description" id="desc">晴朗無雲</div>
+
+    <div class="details-grid">
+        <div class="detail-item">
+            <span class="detail-label">濕度</span>
+            <span class="detail-value" id="humidity">65%</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">風速</span>
+            <span class="detail-value" id="wind">4.2 m/s</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 更新日期與時間
+    function updateDateTime() {
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+        document.getElementById('dateDisplay').innerText = now.toLocaleDateString('zh-TW', options);
+    }
+
+    // 模擬獲取天氣數據 (實際開發時會串接 API)
+    function fetchWeather() {
+        // 這裡可以放入 fetch("https://api.openweathermap.org/data/2.5/weather?q=Taipei&appid=YOUR_API_KEY")
+        // 目前我們先用隨機變動模擬即時感
+        const mockTemps = [22, 23, 24, 25, 26];
+        const randomTemp = mockTemps[Math.floor(Math.random() * mockTemps.length)];
+        
+        document.getElementById('temp').innerText = randomTemp;
+        console.log("天氣數據已更新");
+    }
+
+    updateDateTime();
+    fetchWeather();
+    
+    // 每 10 分鐘更新一次
+    setInterval(fetchWeather, 600000);
+</script>
+
+</body>
+</html>
